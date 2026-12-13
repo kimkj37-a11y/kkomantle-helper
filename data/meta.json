@@ -1,0 +1,1 @@
+{"count": 65000, "dimensions": 300, "source": "https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.ko.300.vec.gz", "format": "float32-le", "shards": 7, "license": "CC BY-SA 3.0"}

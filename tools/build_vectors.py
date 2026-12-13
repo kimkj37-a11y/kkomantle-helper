@@ -17,6 +17,9 @@ with urllib.request.urlopen(url,timeout=120) as src, gzip.GzipFile(fileobj=src) 
 if len(words)<10000: raise ValueError("Too few words")
 if sys.byteorder!="little": vectors.byteswap()
 with open("data/words.json","w",encoding="utf-8") as f: json.dump(words,f,ensure_ascii=False)
-with open("data/vectors.bin","wb") as f: vectors.tofile(f)
-with open("data/meta.json","w") as f: json.dump({"count":len(words),"dimensions":300,"source":url,"format":"float32-le","license":"CC BY-SA 3.0"},f)
+# CDN per-file limit: split into 10,000-word shards.
+for start in range(0,len(words),10000):
+    with open("data/vectors-%02d.bin"%(start//10000),"wb") as f:
+        vectors[start*300:min(start+10000,len(words))*300].tofile(f)
+with open("data/meta.json","w") as f: json.dump({"count":len(words),"dimensions":300,"source":url,"format":"float32-le","shards":math.ceil(len(words)/10000),"license":"CC BY-SA 3.0"},f)
 print("Built",len(words),"vectors")
